@@ -176,6 +176,8 @@ Las sugerencias de situación se escriben **sin «si»** y las de acción **sin 
 
 ### 6 bis. Pendiente: textos en español latinoamericano (2026-11-23)
 
+**Actualización 2026-12-14: ya está en `staging`** de `aalexlpez/miminiapp` (comprobado en `src/miniapps/plan-b/i18n/es.ts`: «abandonaste», «lo dejaste. ¿Qué pasó?», «celular», «no me acordé»). Queda «dejo el celular en otra habitación», que también se usa en Latinoamérica. Plan B todavía no está en producción (`miminiapp.com/es/plan-b` da 404). Lo que sigue es la historia de la corrección.
+
 La app muestra expresiones de España que salen en pantalla en el vídeo y chocan con CONTENIDO-LATAM-001. La corrección está **hecha pero sin subir**: Ale la sube por su cuenta.
 
 - **Dónde está:** en la computadora de Ale, `C:/Users/aalex/Documents/proyectos/miminiapp`, rama local `copy/plan-b-es-latam` (commit `832abb2`), creada desde `staging` del repositorio `aalexlpez/miminiapp` (remoto `fork` en esa carpeta). La rama se subió a GitHub y se borró a petición de Ale: no está en GitHub.

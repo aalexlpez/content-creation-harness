@@ -271,6 +271,22 @@ class FlujoNormal(Base):
         doc.guardar()
         self.assertTrue(any("ya está en el lote" in e for e in self.errores()))
 
+    def test_ensayo_no_ata_la_idea_a_su_semana(self):
+        # Los ensayos no entran en el lote: la misma idea tiene su vídeo real en otra semana.
+        ensayo = self.preparar(ensayo=True)
+        self.assertEqual(Doc(reglas.ruta_semana(self.r, SEMANA)).tabla("Lote"), [])
+        reglas.crear_semana(self.r, "2026-W53", "4", "Línea base del lanzamiento")
+        real, _ = reglas.crear_video(self.r, "I-0001", "2026-W53")
+        lote = Doc(reglas.ruta_semana(self.r, "2026-W53")).tabla("Lote")
+        self.assertEqual([(f["idea_id"], f["video_id"]) for f in lote], [("I-0001", real)])
+        self.assertEqual(reglas.Video.cargar(self.r, ensayo).control["Semana"], SEMANA)
+        self.assertConforme()
+        # El vídeo real sí tiene que estar en la semana del lote de su idea.
+        g = self.r / "videos" / real / "GUION.md"
+        g.write_text(g.read_text(encoding="utf-8").replace("- Semana: 2026-W53", f"- Semana: {SEMANA}"),
+                     encoding="utf-8")
+        self.assertTrue(any("está en el lote de 2026-W53" in e for e in self.errores()))
+
     def test_bloqueado_necesita_motivo(self):
         vid = self.preparar()
         with self.assertRaisesRegex(ErrorMarco, "motivo"):

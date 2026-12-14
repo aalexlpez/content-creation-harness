@@ -198,24 +198,26 @@ def crear_video(raiz: Path, idea: str, semana: str, ensayo: bool = False) -> tup
     for nombre, texto in textos.items():
         escribir_texto(destino / nombre, texto)
 
-    # Enlazar con el lote de la semana.
-    doc_s = Doc(ruta_s)
-    lote = doc_s.tabla("Lote")
-    if any(f.get("idea_id") == idea for f in lote):
-        cuerpo = doc_s.seccion("Lote")
-        lineas = cuerpo.split("\n")
-        for i, l in enumerate(lineas):
-            celdas = [c.strip() for c in l.strip().strip("|").split("|")]
-            if l.strip().startswith("|") and celdas and celdas[0] == idea:
-                celdas[1] = vid if celdas[1] in VACIOS else celdas[1] + ", " + vid
-                lineas[i] = fila_tabla(celdas)
-                break
-        doc_s.poner_seccion("Lote", "\n".join(lineas))
-    else:
-        doc_s.anadir_linea("Lote", fila_tabla([idea, vid, "", "Añadida al crear el vídeo"]))
-        if registrada(doc_s, "OK-1"):
-            avisos.append(f"La idea {idea} se ha añadido al lote de {semana}: el OK-1 de la semana deberá renovarse.")
-    doc_s.guardar()
+    # Enlazar con el lote de la semana. Un ensayo no entra en el lote ni ata la idea a su semana:
+    # así la misma idea puede tener ensayos en una semana y su vídeo real en otra.
+    if not ensayo:
+        doc_s = Doc(ruta_s)
+        lote = doc_s.tabla("Lote")
+        if any(f.get("idea_id") == idea for f in lote):
+            cuerpo = doc_s.seccion("Lote")
+            lineas = cuerpo.split("\n")
+            for i, l in enumerate(lineas):
+                celdas = [c.strip() for c in l.strip().strip("|").split("|")]
+                if l.strip().startswith("|") and celdas and celdas[0] == idea:
+                    celdas[1] = vid if celdas[1] in VACIOS else celdas[1] + ", " + vid
+                    lineas[i] = fila_tabla(celdas)
+                    break
+            doc_s.poner_seccion("Lote", "\n".join(lineas))
+        else:
+            doc_s.anadir_linea("Lote", fila_tabla([idea, vid, "", "Añadida al crear el vídeo"]))
+            if registrada(doc_s, "OK-1"):
+                avisos.append(f"La idea {idea} se ha añadido al lote de {semana}: el OK-1 de la semana deberá renovarse.")
+        doc_s.guardar()
 
     if fila_idea["estado"] == "NUEVA":
         fila_idea["estado"] = "SELECCIONADA"
@@ -491,7 +493,8 @@ def _validar_video(raiz, vid, lista_ideas, asignadas, lista_cuentas, publicacion
     semana = ctl.get("Semana", "")
     if not RE_SEMANA.fullmatch(semana) or not ruta_semana(raiz, semana).is_file():
         inf.error(donde, f"semana inexistente {semana!r}")
-    elif i in asignadas and asignadas[i] != semana:
+    elif v.modo != "ENSAYO" and i in asignadas and asignadas[i] != semana:
+        # Un ensayo no ata la idea a su semana: solo el vídeo real tiene que estar en el lote de la idea.
         inf.error(donde, f"Control.Semana es {semana} pero la idea {i} está en el lote de {asignadas[i]}")
     if v.modo not in MODOS:
         inf.error(donde, f"Modo debe ser NORMAL o ENSAYO, no {v.modo!r}")

@@ -12,7 +12,6 @@ Planificación del lote. Criterios de selección: [EDITORIAL](../../guias/EDITOR
 
 | idea_id | video_id | horas | motivo |
 |---|---|---|---|
-| I-0001 | VID-0001, VID-0002, VID-0003 |  | Añadida al crear el vídeo |
 
 ## OK-1
 
@@ -22,6 +21,8 @@ Planificación del lote. Criterios de selección: [EDITORIAL](../../guias/EDITOR
 - Huella:
 
 ## Seguimiento
+
+- 2026-12-14 · I-0001 pasa al lote de 2026-W53 con su vídeo real (VID-0004, publicación el 1 de enero de 2027). Los ensayos VID-0001, VID-0002 y VID-0003 siguen en esta semana: desde hoy un ensayo no entra en el lote ni ata la idea (FLUJO).
 
 ## Retrospectiva
 

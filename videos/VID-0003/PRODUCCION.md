@@ -6,7 +6,7 @@ Rodaje, ingesta, animación y montaje. Referencias: [TECNICA](../../guias/TECNIC
 
 - Estado: EN_PRODUCCION
 - Bloqueo: NINGUNO
-- Siguiente_paso: Ale ve la edición v07 (media/trabajo/edicion_v07.mp4: dirección v2 con la paleta Señal). Es un ensayo: no se publica ni necesita OK-3
+- Siguiente_paso: El vídeo real es VID-0004 (2026-12-14). Ale ve la edición v07 (media/trabajo/edicion_v07.mp4, en la otra computadora: dirección v2 con la paleta Señal), que es la base de su edición; después este ensayo se cierra (CANCELADO). No se publica ni necesita OK-3
 - Perfil_visual: v2
 - Perfil_tecnico: 1080x1920 · 30 fps · H.264 · SDR BT.709 · AAC 48 kHz
 - Editor: PENDIENTE

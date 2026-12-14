@@ -22,7 +22,7 @@ idea ──► semana (OK-1) ──► guion (OK-2) ──► rodaje y montaje �
 | 9. Métricas | Ale aporta datos; Claude los registra | `registro/METRICAS.csv` a +48h y +7d |
 | 10. Retrospectiva | Ambos | `SEMANA.md` → Retrospectiva |
 
-Para **probar el flujo sin publicar**, crea el vídeo con `--ensayo`: no necesita OK-1 y el validador impide publicarlo.
+Para **probar el flujo sin publicar**, crea el vídeo con `--ensayo`: no necesita OK-1 y el validador impide publicarlo. Un ensayo **no entra en el lote ni ata la idea a su semana**: la misma idea puede tener ensayos en una semana y su vídeo real en el lote de otra (así pasó con Plan B: ensayos en 2026-W46, vídeo real en 2026-W53).
 
 ## Aprobaciones
 
@@ -63,7 +63,7 @@ Mantén al día `Siguiente_paso` (`--siguiente "…"`). Es lo primero que se lee
 - **Guion**: edita, sube `Version` a v02 y pide un nuevo OK-2. Si el vídeo estaba en GUION_APROBADO o EN_PRODUCCION, el validador marcará error hasta renovarlo, o hasta que lo devuelvas a BORRADOR.
 - **Máster nuevo** (otra exportación): guárdalo con otra versión (`…_v02.mp4`), actualiza `Version_master` y vuelve a aprobar el OK-3 con `--master`. El historial de aprobaciones queda en `PRODUCCION.md → Historial`.
 - **Republicar o añadir una red**: añade una fila nueva al plan (`VID-0001-IG-02`). Si el plan cambia antes de publicar, renueva el OK-3.
-- **Reprogramar** un vídeo a otra semana: mueve la fila del lote a la semana nueva, cambia `Semana` en el GUION y anota el motivo en `Seguimiento` de las dos semanas. Una idea solo puede estar en un lote.
+- **Reprogramar** un vídeo a otra semana: mueve la fila del lote a la semana nueva, cambia `Semana` en el GUION y anota el motivo en `Seguimiento` de las dos semanas. Una idea solo puede estar en un lote (los ensayos no cuentan).
 
 ## Posts en X
 
