@@ -44,3 +44,7 @@ videos/*/hyperframes/**/assets/*.webm
 # Fotogramas de la grabación usados por el tablero de paletas (se regeneran desde el corte)
 videos/*/hyperframes/paleta_v21/assets/fondo.png
 videos/*/hyperframes/paleta_v21/assets/persona.png
+
+# LUT oficial de Samsung (descarga de su web, sin permiso para redistribuirlo) y el LUT combinado derivado de él
+marca/color/samsung_log_a_rec709_*.cube
+marca/color/estudio_log_*.cube

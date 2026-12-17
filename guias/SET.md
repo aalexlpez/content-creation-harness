@@ -13,11 +13,72 @@
 
 ## Configuración vigente (2026-11-19)
 
-> **Lee esto primero.** Resume lo probado con Ale el 2026-11-19 tras VID-0002 v06 y manda sobre las secciones de abajo donde no coincidan. **Ahora solo hay un celular: el POCO F5** (el Galaxy S24+ ya no está disponible; las menciones a dos cámaras quedan como referencia).
+> **Lee esto primero.** Resume lo probado con Ale y manda sobre las secciones de abajo donde no coincidan. **Desde el 2026-11-26 la cámara principal es el Galaxy S24+ en Log**; el POCO F5 queda como respaldo o segunda cámara.
 
-**Por qué importa:** en los vídeos profesionales, la mayor parte del look sale de la luz y de la cámara; el color en edición (look B, LUT) solo pule. El POCO F5 graba en 8 bits y **no tiene LOG ni 10 bits**: lo que no se capture bien no se recupera.
+**Por qué importa:** en los vídeos profesionales, la mayor parte del look sale de la luz y de la cámara; el color en edición solo pule. El S24+ graba en **Log de 10 bits** (más margen para corregir); el POCO F5, en 8 bits y sin Log.
 
-### Cámara: POCO F5, modo Pro de vídeo
+### Cámara: Galaxy S24+, modo Pro de vídeo en Log (desde 2026-11-26)
+
+**Calibración del 2026-11-26** (`videos/calibracion/20261126_193840.mp4`, 13 s, medida con ffprobe y signalstats):
+
+| Dato medido | Valor | Lectura |
+|---|---|---|
+| Formato | HEVC Main 10, 10 bits 4:2:0, 3840×2160 (vertical por rotación), Rec.2020, curva sin etiquetar (Log de Samsung) | Correcto para Log. Sin etiqueta de curva: hay que convertirlo a mano en edición |
+| Fps | 60 nominales, **variable** (media 59,4) | Al editar, conformar a fps constantes |
+| Bitrate | ≈ 143 Mb/s (≈ 1 GB por minuto) | Prever espacio en el celular y en el PC |
+| Exposición (código 10 bits, 0–1023) | Cara ≈ 499 (≈ 49 %), pared ≈ 502, camiseta ≈ 340–365, máximo ≈ 880 | Bien expuesto para Log: nada quemado ni aplastado |
+| Separación | **Cara y pared con el mismo brillo** | Falta contraste: la cara no se despega del fondo |
+| Luz en la cara | Plana, los dos lados casi iguales | El softbox está demasiado frontal y alto |
+| Parpadeo | Brillo medio estable fotograma a fotograma (sin oscilación) | Esta luz no parpadea con 1/60, pero no conviene fiarse con otras |
+| Movimiento | Manos borrosas al moverse | 1/60 a 60 fps es obturación de 360°: movimiento «pastoso» |
+| Encuadre | Softbox dentro de cuadro arriba a la izquierda, techo y lámpara visibles | Normal: el set es pequeño y el softbox no puede salir. Se quita con el recorte de 1,5× en edición |
+| Enfoque automático | Nítido en ojos y gafas | Vale mientras nadie cruce por delante |
+| Audio | AAC estéreo 48 kHz del propio archivo | Confirmar que entra por el receptor DJI |
+
+| Ajuste | Valor | Por qué |
+|---|---|---|
+| Resolución y fps | **4K a 30 fps**, lente **1×**, Log activado | 30 fps es el estándar del canal; 60 solo para B-roll a cámara lenta |
+| Obturación | **1/50** (a 30 fps); si se graban 60 fps, **1/100** | Red de 50 Hz: sin riesgo de parpadeo y movimiento natural (180°) |
+| ISO | **50** (base); subir solo si la cara queda por debajo de ≈ 45 % | En Log, el ruido aparece al levantar sombras en edición |
+| Balance de blancos | **5600 K manual** | Coincide con el softbox; la medición da una piel neutra-cálida y pared apenas fría |
+| Enfoque | Automático en el set; manual si alguien cruza o se pone un objeto delante | En la prueba fue nítido |
+| Exposición objetivo | Cara ≈ 45–55 % en Log; nada por encima de ≈ 90 % | Comprobar con el histograma y la cebra del modo Pro |
+| Estabilización y HDR10+ | Desactivados | En trípode no hacen falta; HDR10+ no se usa con Log |
+| Ubicación | Desactivada | Los originales no deben llevar las coordenadas de casa |
+
+**Luz con el S24+:** mismo set, pero el softbox **más de lado (45–60°) y más cerca de la cara**, y la pared más oscura que la cara (alejarse de ella o bajar la luz que la toca). Objetivo: en Log, pared al menos ≈ 10 puntos por debajo de la cara.
+
+**Encuadre con el S24+:** el softbox, el techo, la lámpara, la estantería, el enchufe de la izquierda y los **tubos del zócalo** salen siempre en la toma completa y no hay sitio para sacarlos: se quitan en edición con un recorte. En la toma completa (2160×3840) quedan libres solo la franja vertical **y ≈ 1060–3420** (por encima, techo; por debajo, tubos y suelo) y, en horizontal, lo que dejan el softbox y el enchufe a la izquierda y la estantería y el reflector a la derecha (x ≈ 1880 o más). Por eso el recorte es de **≈ 1,64×, no 1,5×**: ventana de **1316×2340 desde y = 1070**, escalada a 1080×1920.
+
+- **Ventana vigente: x = 540** (2026-11-26, cuarta calibración). Mete **el cuadro de la pared entero** con margen a la derecha y deja a Ale un poco a la izquierda del centro, con el cuadro en el lado libre. Comprobada en los segundos 3, 13 y 24: sin techo, softbox, tubos, reflector ni estantería.
+- Ventana anterior, x = 360 (tercera calibración): centraba a Ale pero cortaba ≈ 1/5 del cuadro por la derecha.
+- Ale se coloca **siempre en el mismo sitio** (cinta en el suelo). Con x = 540 la oreja derecha queda a muy poca distancia del marco: si se mueve hacia el cuadro, se rozan; unos centímetros hacia el softbox le dan aire.
+- No se puede subir el cuadro (el techo no deja) ni abrir más el recorte (techo y tubos). Si se mueve el trípode, el softbox o el cuadro, se repite la medición con 5 s de prueba. Los acercamientos en frases clave parten de esta ventana, nunca hacia menos zoom.
+
+**Celular sin LUT:** la app de cámara del S24+ (sin actualizar, y no se puede actualizar) no muestra ni aplica LUT. Se graba en Log, se ve gris en la pantalla y **se juzga la exposición con el histograma**, no con el aspecto. El LUT se aplica solo en el PC, al editar.
+
+**Color en edición:** el Log se ve gris y lavado: es normal. Dos caminos, los dos con LUT de `marca/color/` (ver su README):
+- **Un paso (recomendado):** `estudio_log_v03.cube` directamente sobre el Log. Incluye la conversión oficial de Samsung y el look de estudio.
+- **Dos pasos:** `samsung_log_a_rec709_v1.0.cube` (oficial, descargado por Ale el 2026-11-26) y encima `estudio_v03.cube`, si se quiere corregir la exposición entre medias.
+El LUT «cine cálido» es para tomas Rec.709 del POCO F5: nunca directo sobre el Log ni encima de «estudio». Confirmar antes de editar que CapCut abre el HEVC de 10 bits en el PC.
+
+**Segunda calibración (2026-11-26, `20261126_195413 (2).mp4`, 59 s):** 4K a **30 fps** (variable, media 29,99), ≈ 96 Mb/s, Log 10 bits. Tras el LUT de Samsung (RGB 0–255): cara ≈ 138/117/105, pared ≈ 105/116/124 y 116/127/129, camiseta ≈ 48/55/75. La pared sigue **tan clara como la cara y algo azul**, (el softbox y la lámpara en cuadro son normales: se van con el recorte). Con `estudio_log_v01`: cara ≈ 144/115/95, pared ≈ 103/111/112 (neutra), negros más densos. El LUT gana un poco de separación, pero **la separación de verdad sigue siendo de luz**: softbox más de lado y más cerca de la cara (aunque siga en la toma completa), pared más lejos o con menos luz.
+
+**Tercera calibración (2026-11-26, `20261126_201512.mp4`, 26 s):** 4K a 30 fps, Log 10 bits, ≈ 96 Mb/s. Softbox **más grande en cuadro, más de lado y más cerca**: ahora la luz tiene volumen. Tras `estudio_log_v01` y el recorte (RGB 0–255): mejilla iluminada ≈ 202/162/135, mejilla en sombra ≈ 108/93/77, pared ≈ 109/117/121 y 113/122/119. **La cara ya queda claramente por encima de la pared** (≈ 170 frente a ≈ 117 de luminancia) y el lado de sombra marca el volumen. Esta posición de softbox es la de referencia. **Luces de la cara, medidas en todo el clip** (131 fotogramas, zona de cara y pelo): en Log, solo el 0,006 % de los píxeles toca el techo del sensor (≈ 800 en 10 bits, medido en el softbox), y son reflejos de las gafas: **la cara no está quemada en origen**. Tras `estudio_log_v01`, ningún píxel llega a 250, pero el **canal rojo de la frente y del puente de la nariz** (lado del softbox) sube a 240–249: la piel iluminada (p90 de luminancia ≈ 208, p99 ≈ 219) está al borde. Es cosa del LUT (piel +4 % de brillo y más cálida), no de la exposición: la v02 del LUT debe frenar las luces de la piel.
+
+**Cuarta calibración (2026-11-26, `20261126_205116.mp4`, 27 s) y LUT estudio v02:** 4K a 30 fps, Log 10 bits. La luz quedó **más frontal que en la tercera**: con el LUT oficial, frente ≈ 152/133/117, mejillas ≈ 129/114/109 y 96/90/85, pared ≈ 108/118/127 (fría). La cara apenas se separa de la pared: **la posición de referencia sigue siendo la de la tercera toma**. Medición de la cara en todo el clip (81 fotogramas, 3 por segundo; píxeles con algún canal ≥ 240 · luminancia de piel p50/p99):
+
+| LUT | Cuarta toma | Tercera toma (luz lateral) |
+|---|---|---|
+| Oficial de Samsung | 0,004 % · 139/199 | — |
+| estudio v01 | 0,030 % · 134/206 | **1,25 %** · 133/218 |
+| **estudio v02** | **0 %** · 150/208 | **0 %** · 144/215 |
+
+La v02 aclara la piel y, aun así, no deja ninguna luz al borde: el hombro de la curva la comprime. Probados también los 12 LUT Cine oficiales de Samsung: son looks de película, no de estudio (ver `marca/color/README.md`).
+
+**Frente brillante y LUT v03 (2026-11-26):** tras ver los renders de la cuarta toma, Ale prefiere el look de v01, pero nota la frente sobreexpuesta. Medido en el segundo 13: no está quemada (ningún canal llega a 250), pero **la frente queda ≈ 60 puntos por encima de la mejilla** (v01: 215/173/131 frente a 135/112/99; ya pasa con el LUT oficial: 201/168/141 frente a 129/114/109). Es **luz**: el softbox alto y de frente pega de lleno en la frente, y la piel brilla. En el set: softbox a la altura de la frente o un poco más arriba, inclinado y con el borde hacia la cara (feathering), más de lado como en la tercera toma, y **polvo matificante** en frente y nariz. En color, `estudio_v03` (look de v01 con las luces de la piel comprimidas) deja la frente en ≈ 196/159/122 sin tocar el resto.
+
+### Cámara: POCO F5, modo Pro de vídeo (respaldo)
 
 | Ajuste | Valor | Por qué |
 |---|---|---|
