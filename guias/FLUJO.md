@@ -116,6 +116,8 @@ videos/VID-0001/
 
 **Trabajar en varios equipos:** `git pull` trae los documentos y `MEDIOS.csv`, no los medios. Copia `media/` del otro equipo (disco o nube) y comprueba con `marco.py medios VID-NNNN --comprobar`; si un archivo llegó con otro nombre pero su SHA-256 coincide, se renombra al del inventario. **No ejecutes `marco.py medios VID-NNNN` sin `--comprobar` en un equipo al que le faltan medios:** reescribe el inventario con lo que hay en disco y borra las filas de lo que no está. En ese caso, añade solo las filas nuevas.
 
+**Evidencia de resultados:** al terminar la edición, `videos/VID-NNNN/EVIDENCIA.md` y la carpeta `evidencia/` (sí van a Git) guardan fotos del original sin encuadre, con LUT, con la ventana de recorte y del encuadre final, más fotogramas de la edición en los momentos clave y una hoja a 1 fps. Anotan la configuración de cámara, luz y color, con el color de la cara y la pared medido en el encuadre final, para repetir el set. Modelo: `videos/VID-0004/EVIDENCIA.md`.
+
 El máster aprobado se identifica por su SHA-256 en `CIERRE.md`. En otro equipo sin los medios, el validador avisa pero no falla. Si el archivo está y no coincide, falla.
 
 ## Retomar el trabajo en otra sesión o herramienta

@@ -59,3 +59,6 @@ Cada fila es una corrección real de Ale o un fallo técnico de las sesiones del
 | Vídeos creados por JS no se renderizan | Todo `<video>` con `id`, `data-start`, `data-duration` y `data-track-index` escrito en el HTML |
 | `.cube`, enlaces a `videos/…` en el CHANGELOG rompían las pruebas | En el CHANGELOG, rutas como código, no como enlace |
 | Tabla de 5 columnas dentro de «## Escenas» rompía el validador | Listas en viñetas dentro de las secciones con tablas fijas del GUION |
+| «hice» y «una» se montaban (base de VID-0003 v07): con `right: 0`, mover `left` desplaza el centro solo la mitad | Separación de ±300 px en `left` (150 px reales). Corregido en VID-0004 |
+| Pared azul: las palabras escenario en Señal no contrastan | Capa oscura (`#bgd`, 50 %) entre la pared y la palabra, solo mientras está en pantalla (VID-0004) |
+| Música al mismo nivel en todo el vídeo: «no hiciste trabajo de volumen» (VID-0004 v01) | Inmersión en la demo: −9 dB y sin agudos mientras el celular está en pantalla, con entrada de 0,7 s y vuelta de 0,4 s (`INMERSION` en `mezcla.py` de VID-0004) |
